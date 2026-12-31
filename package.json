@@ -8,31 +8,31 @@
     "d3-svg-annotation": "^2.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-scripts": "^5.0.1",
     "react-share": "^6.1.0",
     "reactstrap": "^9.2.3",
     "styled-components": "^6.7.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "deploy": "npm run build && wrangler pages deploy",
-    "pages:dev": "npm run build && wrangler pages dev"
-  },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie <= 11",
-    "not op_mini all"
-  ],
-  "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!(d3|d3-[^/]+|internmap|delaunator|robust-predicates)/)"
-    ]
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "pages:deploy": "pnpm build && wrangler pages deploy",
+    "pages:dev": "pnpm build && wrangler pages dev"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.11.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }
