@@ -42,7 +42,7 @@ const ProgressIndicator = styled.div`
 `;
 
 const Progress = styled.div`
-  width: ${props => (props.count - 1) / (props.total - 1) * 100}%;
+  width: ${props => ((props.$count - 1) / (props.$total - 1)) * 100}%;
   height: 100%;
   background: #777;
   transition: width 0.5s ease;
@@ -74,8 +74,8 @@ class StoryNav extends Component {
           <CaptionContainer>
             <Caption>{this.props.caption}</Caption>
             {this.props.searchEnabled ? (
-              <Form inline style={{}}>
-                <FormGroup className="mb-2 mr-sm-2 mb-sm-0">
+              <Form>
+                <FormGroup className="mb-2 me-sm-2 mb-sm-0">
                   <StyledInput
                     type="search"
                     name="search"
@@ -83,8 +83,8 @@ class StoryNav extends Component {
                     placeholder="Type here..."
                     value={this.props.search}
                     onChange={this.props.handleSearchChange}
-                    onKeyPress={event => {
-                      if (event.which === 13) {
+                    onKeyDown={event => {
+                      if (event.key === 'Enter') {
                         event.preventDefault();
                       }
                     }}
@@ -113,7 +113,7 @@ class StoryNav extends Component {
           </ButtonContainer>
         </Container>
         <ProgressIndicator>
-          <Progress count={this.props.count} total={this.props.total} />
+          <Progress $count={this.props.count} $total={this.props.total} />
         </ProgressIndicator>
       </div>
     );

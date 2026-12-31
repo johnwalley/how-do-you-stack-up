@@ -1,17 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import * as d3 from 'd3';
-import { leastIndex } from 'd3-array';
 import {
   annotation,
   annotationCustomType,
   annotationLabel,
 } from 'd3-svg-annotation';
-import sizeMe from 'react-sizeme';
 import rawResults from './results.json';
 
 const Container = styled.div`
   flex: 1;
+  position: relative;
+  overflow: hidden;
 `;
 
 const Canvas = styled.canvas`
@@ -40,11 +40,28 @@ const results = rawResults.map(d => {
 });
 
 const nestedResults = d3
-  .nest()
-  .key(function(d) {
-    return d.year;
-  })
-  .entries(results);
+  .groups(results, d => d.year)
+  .map(([key, values]) => ({ key, values }));
+
+function useSize(ref) {
+  const [size, setSize] = useState({ width: 0, height: 0 });
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const update = () =>
+      setSize({ width: element.offsetWidth, height: element.offsetHeight });
+    update();
+
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return size;
+}
 
 function scaleBandInvert(scale) {
   var domain = scale.domain();
@@ -62,14 +79,15 @@ const tickFormat = function(d) {
 };
 
 const Chart = ({
-  size: { width, height },
   annotations,
   highlights,
   search,
   searchEnabled,
 }) => {
+  const container = useRef(null);
   const canvas = useRef(null);
   const svg = useRef(null);
+  const { width, height } = useSize(container);
   const [hover, setHover] = useState([]);
 
   const marginTop = 10;
@@ -117,7 +135,7 @@ const Chart = ({
 
     const year = scaleBandInvert(yScale)(y);
 
-    const index = leastIndex(
+    const index = d3.leastIndex(
       results.filter(d => d.year === year),
       (a, b) =>
         Math.abs(a.time - xScale.invert(x)) -
@@ -134,6 +152,8 @@ const Chart = ({
   };
 
   useEffect(() => {
+    if (!width || !height) return;
+
     drawCanvas(
       canvas.current,
       searchEnabled
@@ -329,7 +349,7 @@ const Chart = ({
   ]);
 
   return (
-    <Container>
+    <Container ref={container}>
       <Canvas
         ref={canvas}
         onMouseMove={e => handleMouseMove(e, x, y)}
@@ -340,4 +360,4 @@ const Chart = ({
   );
 };
 
-export default sizeMe({ monitorHeight: true })(Chart);
+export default Chart;

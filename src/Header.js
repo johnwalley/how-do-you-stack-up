@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
 import styled from 'styled-components';
 import {
-  FacebookIcon,
+  FacebookLegacyIcon,
   FacebookShareButton,
-  TwitterIcon,
-  TwitterShareButton,
-  EmailIcon,
+  XLegacyIcon,
+  XShareButton,
+  EmailLegacyIcon,
   EmailShareButton,
 } from 'react-share';
 
@@ -34,19 +34,19 @@ class Header extends Component {
           url={shareUrl}
           style={{ marginLeft: 5, cursor: 'pointer' }}
         >
-          <FacebookIcon size={22} round />
+          <FacebookLegacyIcon size={22} round />
         </FacebookShareButton>
-        <TwitterShareButton
+        <XShareButton
           url={shareUrl}
           style={{ marginLeft: 5, cursor: 'pointer' }}
         >
-          <TwitterIcon size={22} round />
-        </TwitterShareButton>
+          <XLegacyIcon size={22} round />
+        </XShareButton>
         <EmailShareButton
           url={shareUrl}
           style={{ marginLeft: 5, cursor: 'pointer' }}
         >
-          <EmailIcon size={22} round />
+          <EmailLegacyIcon size={22} round />
         </EmailShareButton>
       </Container>
     );

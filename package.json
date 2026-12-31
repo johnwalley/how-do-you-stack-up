@@ -3,28 +3,36 @@
   "version": "1.0.0",
   "private": false,
   "dependencies": {
-    "bootstrap": "^4.4.1",
-    "d3": "^5.15.0",
-    "d3-array": "^2.4.0",
+    "bootstrap": "^5.3.9",
+    "d3": "^7.9.2",
     "d3-svg-annotation": "^2.5.1",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-scripts": "3.0.1",
-    "react-share": "^3.0.1",
-    "react-sizeme": "^2.6.10",
-    "reactstrap": "^8.2.0",
-    "styled-components": "^4.4.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-scripts": "^5.0.1",
+    "react-share": "^6.1.0",
+    "reactstrap": "^9.2.3",
+    "styled-components": "^6.7.0"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "deploy": "npm run build && wrangler pages deploy",
+    "pages:dev": "npm run build && wrangler pages dev"
   },
   "browserslist": [
     ">0.2%",
     "not dead",
     "not ie <= 11",
     "not op_mini all"
-  ]
+  ],
+  "jest": {
+    "transformIgnorePatterns": [
+      "node_modules/(?!(d3|d3-[^/]+|internmap|delaunator|robust-predicates)/)"
+    ]
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
 }

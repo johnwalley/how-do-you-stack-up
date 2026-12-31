@@ -1,9 +1,13 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import { act } from 'react';
 import App from './App';
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 it('renders without crashing', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<App />, div);
-  ReactDOM.unmountComponentAtNode(div);
+  const root = createRoot(div);
+  act(() => root.render(<App />));
+  act(() => root.unmount());
 });
