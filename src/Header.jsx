@@ -23,7 +23,7 @@ const Title = styled.div`
   text-align: center;
 `;
 
-const shareUrl = 'https://www.mulberryhousesoftware.com/how-do-you-stack-up';
+const shareUrl = 'https://how-do-you-stack-up.mulberryhousesoftware.com/';
 
 class Header extends Component {
   render() {
