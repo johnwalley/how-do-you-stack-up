@@ -6,6 +6,7 @@ import {
   annotationCustomType,
   annotationLabel,
 } from 'd3-svg-annotation';
+import { fitLabel, nudgeIntoView } from './fitLabel';
 import rawResults from './results.json';
 
 const Container = styled.div`
@@ -307,9 +308,43 @@ const Chart = ({
         });
       }
 
+      const fontSize = width < 700 ? '10px' : '1rem';
+      const fontSizePx =
+        width < 700
+          ? 10
+          : parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const fontFamily = getComputedStyle(svgElement).fontFamily;
+      const context = document.createElement('canvas').getContext('2d');
+      const measure = (text, weight) => {
+        context.font = `${weight} ${fontSizePx}px ${fontFamily}`;
+        return context.measureText(text).width;
+      };
+
+      updatedAnnotations.forEach(a => {
+        const { dx, wrap } = fitLabel({
+          x: a.x,
+          dx: a.dx,
+          textWidth: Math.ceil(
+            Math.max(
+              measure(a.note.title, 'bold'),
+              measure(a.note.label, 'normal')
+            )
+          ),
+          maxWrap: (width / 320) * 150,
+          width,
+        });
+        a.dx = dx;
+        a.note.wrap = wrap;
+
+        // Composite crew names can be one long run of clubs joined by slashes,
+        // which only wraps if there are spaces to break at.
+        if (a.note.label.split(/\s+/).some(w => measure(w, 'normal') > wrap)) {
+          a.note.label = a.note.label.replace(/\/(?=\S)/g, '/ ');
+        }
+      });
+
       const makeAnnotations = annotation()
         .type(type)
-        .textWrap((width / 320) * 150)
         .annotations(updatedAnnotations);
 
       const svg = d3
@@ -319,7 +354,7 @@ const Chart = ({
 
       const g = svg
         .selectAll('.annotation-group')
-        .style('font-size', width < 700 ? 10 : '1rem')
+        .style('font-size', fontSize)
         .data([null]);
 
       g.enter()
@@ -327,6 +362,23 @@ const Chart = ({
         .attr('class', 'annotation-group');
 
       g.call(makeAnnotations);
+
+      // The height of a label is only known once its text has wrapped.
+      const frame = svgElement.getBoundingClientRect();
+      let moved = false;
+      g.selectAll('.annotation-note-content').each(function(d, i) {
+        const box = this.getBoundingClientRect();
+        const nudge = nudgeIntoView(
+          box.top - frame.top,
+          box.bottom - frame.top,
+          height
+        );
+        if (nudge) {
+          updatedAnnotations[i].dy += nudge;
+          moved = true;
+        }
+      });
+      if (moved) g.call(makeAnnotations.annotations(updatedAnnotations));
 
       d3.select(svgElement)
         .selectAll('text')

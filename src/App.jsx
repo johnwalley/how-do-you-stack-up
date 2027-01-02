@@ -13,7 +13,7 @@ const AppContainer = styled.div`
 
 const chapters = [
   {
-    caption: `The Women’s Eights Head of the River Race is the largest women’s rowing race in the world with 320 crews taking part. Over 2,300 results from 8 years of racing are are shown below`,
+    caption: `The Women’s Eights Head of the River Race is the largest women’s rowing race in the world with 320 crews taking part. Over 3,600 results from 13 years of racing are shown below. The race was cancelled from 2019 to 2021, and high stream cut the 2024 field by around half`,
     highlights: [{ index: 93, year: 2014 }],
     annotations: [
       {
@@ -44,6 +44,11 @@ const chapters = [
   {
     caption: `Some years are faster than others. The amount of water going into the river upstream makes a big difference. As does the time of day. Here we see the results of the 100th placed crew`,
     highlights: [
+      { index: 100, year: 2026 },
+      { index: 100, year: 2025 },
+      { index: 100, year: 2024 },
+      { index: 100, year: 2023 },
+      { index: 100, year: 2022 },
       { index: 100, year: 2018 },
       { index: 100, year: 2017 },
       { index: 100, year: 2016 },
@@ -55,11 +60,10 @@ const chapters = [
     ],
     annotations: [
       {
-        title: '2015 was the slowest year',
-        label:
-          '100th placed Newcastle University BC C finished with a time of 22:48.3',
+        title: '2022 was the slowest year',
+        label: '100th placed Kingston RC B took 22:51.7',
         index: 100,
-        year: 2015,
+        year: 2022,
         dy: -1,
       },
       {
@@ -76,6 +80,26 @@ const chapters = [
   {
     caption: `Here's how my club, City of Cambridge, have performed since 2011`,
     highlights: [
+      { index: 22, year: 2026 },
+      { index: 52, year: 2026 },
+      { index: 104, year: 2026 },
+      { index: 223, year: 2026 },
+      { index: 35, year: 2025 },
+      { index: 89, year: 2025 },
+      { index: 153, year: 2025 },
+      { index: 175, year: 2025 },
+      { index: 211, year: 2025 },
+      { index: 297, year: 2025 },
+      { index: 65, year: 2024 },
+      { index: 93, year: 2024 },
+      { index: 155, year: 2024 },
+      { index: 58, year: 2023 },
+      { index: 174, year: 2023 },
+      { index: 188, year: 2023 },
+      { index: 298, year: 2023 },
+      { index: 50, year: 2022 },
+      { index: 121, year: 2022 },
+      { index: 182, year: 2022 },
       { index: 150, year: 2018 },
       { index: 265, year: 2018 },
       { index: 197, year: 2017 },
@@ -101,10 +125,10 @@ const chapters = [
       {
         title: 'Highest finish',
         label:
-          '26th overall and 2nd fastest Provincial Club with a time of 21:18.1',
-        index: 26,
-        year: 2015,
-        dy: -1,
+          '22nd overall and winners of the Provincial Club pennant with a time of 19:25.1',
+        index: 22,
+        year: 2026,
+        dy: 1,
       },
     ],
     searchEnabled: false,
