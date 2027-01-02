@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import styled from 'styled-components';
 import { Button, ButtonGroup } from 'reactstrap';
-import { Form, FormGroup, Input } from 'reactstrap';
+import ClubSearch from './ClubSearch';
 
 const Container = styled.div`
   display: flex;
@@ -21,6 +21,8 @@ const CaptionContainer = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: start;
+  flex: 1;
+  min-width: 0;
 `;
 
 const Caption = styled.div`
@@ -33,7 +35,7 @@ const Caption = styled.div`
 `;
 
 const ButtonContainer = styled.div`
-  margin-left: auto;
+  margin-left: 10px;
 `;
 
 const ProgressIndicator = styled.div`
@@ -56,15 +58,6 @@ const StyledButton = styled(Button)`
   }
 `;
 
-const StyledInput = styled(Input)`
-  font-size: 1rem;
-  margin-top: 5px;
-
-  @media (max-width: 700px) {
-    font-size: 12px;
-  }
-`;
-
 class StoryNav extends Component {
   render() {
     return (
@@ -74,23 +67,11 @@ class StoryNav extends Component {
           <CaptionContainer>
             <Caption>{this.props.caption}</Caption>
             {this.props.searchEnabled ? (
-              <Form>
-                <FormGroup className="mb-2 me-sm-2 mb-sm-0">
-                  <StyledInput
-                    type="search"
-                    name="search"
-                    id="search"
-                    placeholder="Type here..."
-                    value={this.props.search}
-                    onChange={this.props.handleSearchChange}
-                    onKeyDown={event => {
-                      if (event.key === 'Enter') {
-                        event.preventDefault();
-                      }
-                    }}
-                  />
-                </FormGroup>
-              </Form>
+              <ClubSearch
+                clubs={this.props.clubs}
+                club={this.props.club}
+                onSelect={this.props.handleClubSelect}
+              />
             ) : null}
           </CaptionContainer>
           <ButtonContainer>

@@ -7,6 +7,7 @@ import {
   annotationLabel,
 } from 'd3-svg-annotation';
 import { fitLabel, nudgeIntoView } from './fitLabel';
+import { COMPOSITE_COLOR, CREW_COLOR } from './colors';
 import rawResults from './results.json';
 
 const Container = styled.div`
@@ -82,8 +83,6 @@ const tickFormat = function(d) {
 const Chart = ({
   annotations,
   highlights,
-  search,
-  searchEnabled,
 }) => {
   const container = useRef(null);
   const canvas = useRef(null);
@@ -155,18 +154,7 @@ const Chart = ({
   useEffect(() => {
     if (!width || !height) return;
 
-    drawCanvas(
-      canvas.current,
-      searchEnabled
-        ? search.length > 2
-          ? results
-              .filter(
-                d => d.name.toLowerCase().indexOf(search.toLowerCase()) !== -1
-              )
-              .map(d => ({ index: d.finish, year: d.year }))
-          : []
-        : highlights
-    );
+    drawCanvas(canvas.current, highlights);
 
     drawSVG(svg.current, annotations);
 
@@ -214,11 +202,17 @@ const Chart = ({
         );
       });
 
-      context.strokeStyle = '#E8336D';
       context.textAlign = 'center';
       context.lineWidth = 6;
 
-      highlights.forEach(function(h, i) {
+      // Composites go first so that they never cover a club's own crews.
+      const ordered = [
+        ...highlights.filter(h => h.composite),
+        ...highlights.filter(h => !h.composite),
+      ];
+
+      ordered.forEach(function(h, i) {
+        context.strokeStyle = h.composite ? COMPOSITE_COLOR : CREW_COLOR;
         context.beginPath();
         context.moveTo(
           x(
@@ -239,6 +233,7 @@ const Chart = ({
         context.stroke();
       });
 
+      context.strokeStyle = CREW_COLOR;
       hover.forEach(function(h, i) {
         context.beginPath();
         context.moveTo(x(h.time), y(h.year));
@@ -290,7 +285,7 @@ const Chart = ({
           y: y(h.year) + y.bandwidth() / 2,
           dx: width / 5,
           dy: h.dy * y.step(),
-          color: '#E8336D',
+          color: CREW_COLOR,
         };
       });
 
@@ -304,7 +299,7 @@ const Chart = ({
           y: y(hover[0].year) + y.bandwidth() / 2,
           dx: x(hover[0].time) > width / 2 ? -8 : 8,
           dy: 0,
-          color: '#E8336D',
+          color: CREW_COLOR,
         });
       }
 
@@ -396,8 +391,6 @@ const Chart = ({
     highlights,
     hover,
     marginLeft,
-    search,
-    searchEnabled,
   ]);
 
   return (

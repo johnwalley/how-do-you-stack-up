@@ -4,6 +4,8 @@ import Header from './Header';
 import StoryNav from './StoryNav';
 import Chart from './Chart';
 import Footer from './Footer';
+import { buildClubs } from './clubs';
+import results from './results.json';
 
 const AppContainer = styled.div`
   display: flex;
@@ -134,18 +136,27 @@ const chapters = [
     searchEnabled: false,
   },
   {
-    caption: `Take a look at your club using the search box below. Hover over or touch a crew to see details`,
+    caption: `Find your club using the search box below. Hover over or touch a crew to see details`,
     highlights: [],
     annotations: [],
     searchEnabled: true,
   },
 ];
 
+const clubs = buildClubs(results);
+
+// A link to ?club=city-of-cambridge opens the search with that club chosen.
+const clubFromUrl = () => {
+  const slug = new URLSearchParams(window.location.search).get('club');
+  return clubs.find(club => club.slug === slug) || null;
+};
+
 class App extends Component {
   constructor(props) {
     super(props);
 
-    const initialCount = 1;
+    const club = clubFromUrl();
+    const initialCount = club ? chapters.length : 1;
 
     this.state = {
       count: initialCount,
@@ -153,13 +164,26 @@ class App extends Component {
       caption: chapters[initialCount - 1].caption,
       highlights: chapters[initialCount - 1].highlights,
       annotations: chapters[initialCount - 1].annotations,
-      serchEnabled: chapters[initialCount - 1].searchEnabled,
-      search: '',
+      searchEnabled: chapters[initialCount - 1].searchEnabled,
+      club,
     };
   }
 
-  handleSearchChange = event => {
-    this.setState({ search: event.target.value });
+  // Keeps the address in step with what is on screen, so that it can be shared.
+  componentDidUpdate() {
+    const url = new URL(window.location.href);
+    if (this.state.searchEnabled && this.state.club) {
+      url.searchParams.set('club', this.state.club.slug);
+    } else {
+      url.searchParams.delete('club');
+    }
+    if (url.href !== window.location.href) {
+      window.history.replaceState(null, '', url);
+    }
+  }
+
+  handleClubSelect = club => {
+    this.setState({ club });
   };
 
   moveForwards = () => {
@@ -193,16 +217,19 @@ class App extends Component {
           total={this.state.total}
           caption={this.state.caption}
           searchEnabled={this.state.searchEnabled}
-          search={this.state.search}
+          clubs={clubs}
+          club={this.state.club}
           handleMoveForwards={this.moveForwards}
           handleMoveBackwards={this.moveBackwards}
-          handleSearchChange={this.handleSearchChange}
+          handleClubSelect={this.handleClubSelect}
         />
         <Chart
-          highlights={this.state.highlights}
+          highlights={
+            this.state.searchEnabled && this.state.club
+              ? this.state.club.crews
+              : this.state.highlights
+          }
           annotations={this.state.annotations}
-          searchEnabled={this.state.searchEnabled}
-          search={this.state.search}
         />
         <Footer />
       </AppContainer>
