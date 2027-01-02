@@ -5,6 +5,7 @@ import StoryNav from './StoryNav';
 import Chart from './Chart';
 import Footer from './Footer';
 import { buildClubs } from './clubs';
+import { shareUrl } from './shareUrl';
 import results from './results.json';
 
 const AppContainer = styled.div`
@@ -209,9 +210,11 @@ class App extends Component {
   };
 
   render() {
+    const club = this.state.searchEnabled ? this.state.club : null;
+
     return (
       <AppContainer>
-        <Header>How do you stack up?</Header>
+        <Header shareUrl={shareUrl(club)}>How do you stack up?</Header>
         <StoryNav
           count={this.state.count}
           total={this.state.total}
@@ -224,11 +227,7 @@ class App extends Component {
           handleClubSelect={this.handleClubSelect}
         />
         <Chart
-          highlights={
-            this.state.searchEnabled && this.state.club
-              ? this.state.club.crews
-              : this.state.highlights
-          }
+          highlights={club ? club.crews : this.state.highlights}
           annotations={this.state.annotations}
         />
         <Footer />
