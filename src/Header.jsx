@@ -23,10 +23,10 @@ const Title = styled.div`
   text-align: center;
 `;
 
-const shareUrl = 'https://how-do-you-stack-up.mulberryhousesoftware.com/';
-
 class Header extends Component {
   render() {
+    const { shareUrl } = this.props;
+
     return (
       <Container>
         <Title>{this.props.children}</Title>
