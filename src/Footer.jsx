@@ -13,13 +13,7 @@ class Footer extends Component {
   render() {
     return (
       <Container>
-        <p style={{ color: 'white', margin: 0 }}>© 2018-2020</p>
-        <a
-          href="https://www.mulberryhousesoftware.com"
-          style={{ color: 'white', marginLeft: 4 }}
-        >
-          Mulberry House Software
-        </a>
+        <p style={{ color: 'white', margin: 0 }}>© 2018-2027 John Walley</p>
         <p style={{ color: 'white', margin: '0px 0px 0px auto' }}>Source:</p>
         <a
           href="http://wehorr.org/results/"
